@@ -8,11 +8,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   const page = window.location.pathname.split("/").pop();
 
   // Map pages → image folders (absolute paths)
+  // Github Pages Version
   const folderMap = {
-    "page1.html": "/project1_kotlinhsk_pics/",
-    "page2.html": "/project2_hsk_semantics/",
-    "page3.html": "/project3_dailywords_widget/"
+    "page1.html": "../project1_kotlinhsk_pics/",
+    "page2.html": "../project2_hsk_semantics/",
+    "page3.html": "../project3_dailywords_widget/"
   };
+
+  // Local Version
+  // const folderMap = {
+  //   "page1.html": "/project1_kotlinhsk_pics/",
+  //   "page2.html": "/project2_hsk_semantics/",
+  //   "page3.html": "/project3_dailywords_widget/"
+  // };
 
   if (!folderMap[page]) return;
 
@@ -25,7 +33,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   async function imageExists(path) {
     try {
-      const response = await fetch(path, { method: "HEAD" });
+      const response = await fetch(path); //Github Pages Version
+      // const response = await fetch(path, { method: "HEAD" }); //Local Version
       return response.ok;
     } catch {
       return false;
